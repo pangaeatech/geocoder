@@ -1,0 +1,26 @@
+name: Automatically Create PR on New Branches
+on:
+  push:
+    branches-ignore:
+      - main
+      - "dependabot/**"
+      - "renovate/**"
+      - "whitesource/**"
+
+concurrency:
+  group: auto-pr-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  pull-requests: write
+  checks: read
+  statuses: read
+
+jobs:
+  pull-request:
+    uses: pangaeatech/.github/.github/workflows/create-pull-request.yml@main
+    with:
+      base_branch: main
+      draft: false
+      labels: "auto-pr"
