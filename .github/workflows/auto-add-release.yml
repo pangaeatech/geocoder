@@ -10,6 +10,7 @@ permissions:
 jobs:
   create-release:
     runs-on: ubuntu-latest
+    container: ghcr.io/pangaeatech/images/rmsync:1.4.1
     steps:
       - uses: actions/checkout@v7
 
