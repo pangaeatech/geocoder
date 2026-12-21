@@ -18,9 +18,13 @@ permissions:
   statuses: read
 
 jobs:
+  format-title:
+    uses: pangaeatech/.github/.github/workflows/format-title.yml@main
+
   pull-request:
     uses: pangaeatech/.github/.github/workflows/create-pull-request.yml@main
     with:
       base_branch: main
       draft: ${{ vars.AUTO_DRAFT_PRS == 'true' }}
       labels: "auto-pr"
+      title: ${{ needs.format-title.outputs.title }}
